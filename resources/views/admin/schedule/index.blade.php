@@ -1,12 +1,6 @@
 @extends('dashboard')
 
 @section('content')
-<style>
-    
-    .pr{
-        background: linear-gradient(135deg, #01284b 0%, #b3e7b6 100%);
-    }
-</style>
     <div class="container">
         @if (session('success'))
             <div class="alert alert-success">

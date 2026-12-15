@@ -3,15 +3,6 @@
 @section('title', 'Change Password')
 
 @section('content')
-<style>
-    body{
-        background: linear-gradient(110deg, #8ebbe2 50%, #edf8ef 50%);
-
-    }
-    .ps{
-        background: linear-gradient(110deg, #c3dadd 45%, #84bef1 55%);
-    }
-    </style>
     <div class="container">
         <div class="row justify-content-center ">
             <div class="col-md-8 ps">

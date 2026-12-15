@@ -1,250 +1,152 @@
 @extends('layout')
 
-@section('title', 'Clinic Al Adarissa')
-
 @section('content')
-    <style>
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease-out, transform 0.9s ease-out;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .hero,
-        .services,
-        .doctors {
-            background-color: rgba(153, 224, 197, 0.336);
-            color: black;
-        }
-
-        .inf {
-            background: linear-gradient(110deg, #8bbbbb70 50%, #edf8ef 50%);
-
-        }
-    </style>
-    <div class="hero fade-in visible"
-        style="
-    padding-top: 60px;
-    padding-bottom: 60px;
-    margin-bottom: 0px;
-    width: auto;
-    text-align:center;">
-        <h1 style="
-    margin-top: 20px;
-    margin-bottom: 20px;
-">Your doctor is here</h1>
-        <p>Circle Clinic is a modern clinic for complex operations and emergency care in the center of Fes. We have been
-            providing all types of emergency medical care to our patients since 2024.</p>
-        <img src="doc.jpg" alt="Meet Our Doctors" style="width: 300px; height: 200px;">
-    </div>
-
-    <div class="container services fade-in visible"
-        style="
-    padding-right: 0px;
-    padding-left: 0px;
-    padding-top: 40px;
-    padding-bottom: 40px;
-    width: auto;
-    margin-right: 0px;
-">
-        <h2 class="section-title"
-            style="
-    margin-bottom: 20px;
-    height: 48px;
-    width: auto;
-    text-align: center;
-">Why choose Circle
-            Clinic?</h2>
-        <div class="row"
-            style="
-    width: auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-">
-            <div class="col-md-5 card inf"
-                style="
-    margin-top: 20px;
-    margin-right: 20px;
-    margin-left: 20px;
-    margin-bottom: 20px;
-    border-top-width: 0px;
-    border-right-width: 20px;
-    border-bottom-width: 0px;
-    border-left-width: 0px;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    padding-left: 20px;
-">
-                <h3 class="card-title" style="
-    margin-top: 15px;
-">Successful treatment</h3>
-                <p class="card-text">Our experience of treating millions of patients each year prepares us to take care of
-                    the one who matters most - you.</p>
-            </div>
-            <div class="col-md-5 card inf"
-                style="
-    margin-top: 20px;
-    margin-right: 20px;
-    margin-left: 20px;
-    margin-bottom: 20px;
-    border-top-width: 0px;
-    border-right-width: 20px;
-    border-bottom-width: 0px;
-    border-left-width: 0px;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    padding-left: 20px;
-">
-                <h3 class="card-title" style="
-    margin-top: 15px;
-">Best experience</h3>
-                <p class="card-text">We employ the best specialists. Would you like to get to know our employees?</p>
-            </div>
-            <div class="col-md-5 card inf"
-                style="
-    margin-top: 20px;
-    margin-right: 20px;
-    margin-left: 20px;
-    margin-bottom: 20px;
-    border-top-width: 0px;
-    border-right-width: 20px;
-    border-bottom-width: 0px;
-    border-left-width: 0px;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    padding-left: 20px;
-">
-                <h3 class="card-title" style="
-    margin-top: 15px;
-">Our Clinic</h3>
-                <p class="card-text">We provide a comfortable and welcoming environment for all our patients. Visit us to
-                    experience our top-notch facilities and services.</p>
-            </div>
-            <div class="col-md-5 card inf"
-                style="
-    margin-top: 20px;
-    margin-right: 20px;
-    margin-left: 20px;
-    margin-bottom: 20px;
-    border-top-width: 0px;
-    border-right-width: 20px;
-    border-bottom-width: 0px;
-    border-left-width: 0px;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    padding-left: 20px;
-">
-                <h3 class="card-title" style="
-    margin-top: 15px;
-">All answers</h3>
-                <p class="card-text">Count on our experts to deliver an accurate diagnosis and the right plan for you the
-                    first time.</p>
+    {{-- Hero --}}
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <span class="eyebrow">Clinique à Fès · depuis 2024</span>
+                    <h1>Des soins attentifs, <span class="accent">près de chez vous.</span></h1>
+                    <p class="lead">Consultations, spécialistes et urgences au cœur de Fès. Demandez votre rendez-vous en ligne en deux minutes, nous vous confirmons le créneau par e-mail.</p>
+                    <div class="d-flex flex-wrap" style="gap:.75rem">
+                        <a href="{{ route('form') }}" class="btn btn-primary btn-lg"><i class="fa-regular fa-calendar-check"></i>Prendre rendez-vous</a>
+                        <a href="{{ route('doctors.index') }}" class="btn btn-outline-primary btn-lg">Voir nos médecins</a>
+                    </div>
+                    <div class="trust">
+                        <div><div class="num">{{ max($doctorsCount, 1) }}+</div><div class="lbl">Médecins spécialistes</div></div>
+                        <div><div class="num">{{ max($specialites->count(), 1) }}</div><div class="lbl">Spécialités</div></div>
+                        <div><div class="num">24/7</div><div class="lbl">Accueil des urgences</div></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-media pl-lg-4">
+                        <div class="photo"><img src="{{ asset('home.jpg') }}" alt="Façade de la clinique à Fès"></div>
+                        <div class="float-card two">
+                            <span class="icon-bubble"><i class="fa-solid fa-shield-heart"></i></span>
+                            <div><strong>Données protégées</strong><span>Dossiers confidentiels</span></div>
+                        </div>
+                        <div class="float-card one">
+                            <span class="icon-bubble sand"><i class="fa-regular fa-clock"></i></span>
+                            <div><strong>Réponse rapide</strong><span>Confirmation par e-mail</span></div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div class="container doctors fade-in visible"
-        style="
-    padding-top: 40px;
-    padding-bottom: 40px;
-    padding-right: 0px;
-    padding-left: 0px;
-    width: auto;
-    margin-right: 0px;
-">
-        <div class="container mt-5"
-            style="
-    padding-top: 20px;
-    padding-left: 20px;
-    padding-bottom: 20px;
-    padding-right: 20px;
-    width: auto;
-">
+    {{-- Why us --}}
+    <section class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">Pourquoi nous choisir</span>
+                <h2>Une prise en charge pensée pour vous</h2>
+                <p>Une équipe expérimentée, un environnement accueillant et des réponses claires dès la première visite.</p>
+            </div>
             <div class="row">
-                <div class="col-md-4">
-                    <div class="cardd">
-                        <img src="services.jpg" class="card-img-top custom-img-size" alt="Our Services"
-                            style="
-    height: 200px;
-    width: 300px;
-">
-                        <div class="card-body">
-                            <h5 class="card-title" style="
-    margin-top: 15px;
-    margin-bottom: 15px;
-">Our Services
-                            </h5>
-                            <p class="card-text">We offer a wide range of medical services to meet your needs.</p>
-                            <a href="{{ route('services.index') }}" class="btn btn-primary">Learn More</a>
+                @foreach ([
+                    ['fa-solid fa-heart-pulse', 'Traitements efficaces', 'Notre expérience auprès de milliers de patients nous prépare à prendre soin de la personne qui compte le plus : vous.'],
+                    ['fa-solid fa-user-doctor', 'Des spécialistes reconnus', 'Nous travaillons avec des médecins qualifiés dans chaque discipline, disponibles et à l\'écoute.'],
+                    ['fa-solid fa-house-medical', 'Un cadre accueillant', 'Des locaux modernes et confortables, pensés pour que chaque visite se passe sereinement.'],
+                    ['fa-solid fa-stethoscope', 'Le bon diagnostic', 'Nos experts posent un diagnostic précis et vous proposent le plan de soins adapté, dès le départ.'],
+                ] as $i => [$icon, $title, $text])
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="feature reveal" style="transition-delay: {{ $i * 80 }}ms">
+                            <span class="icon-bubble lg"><i class="{{ $icon }}"></i></span>
+                            <h3>{{ $title }}</h3>
+                            <p>{{ $text }}</p>
                         </div>
                     </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- How it works --}}
+    <section class="section bg-canvas">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-4 mb-5 mb-lg-0 reveal">
+                    <span class="eyebrow">Rendez-vous en ligne</span>
+                    <h2 class="mt-2 mb-3" style="font-size:clamp(1.8rem,3vw,2.4rem)">Trois étapes, sans attente au téléphone</h2>
+                    <p class="text-muted mb-4">Remplissez le formulaire, notre secrétariat vérifie les disponibilités et vous confirme le créneau par e-mail.</p>
+                    <a href="{{ route('form') }}" class="btn btn-primary">Commencer ma demande</a>
                 </div>
-                <div class="col-md-4">
-                    <div class="cardd">
-                        <img src="doc.jpg" class="card-img-top custom-img-size" alt="Meet Our Doctors"
-                            style="
-    height: 200px;
-    width: 300px;
-">
-                        <div class="card-body">
-                            <h5 class="card-title" style="
-    margin-top: 15px;
-    margin-bottom: 15px;
-">Meet Our Doctors
-                            </h5>
-                            <p class="card-text">Our experienced and compassionate doctors are here to help you.</p>
-                            <a href="{{ route('doctors.index') }}" class="btn btn-primary">Learn More</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="cardd">
-                        <img src="contact.jpg" class="card-img-top custom-img-size" alt="Contact Us"
-                            style="
-    height: 200px;
-    width: 300px;
-">
-                        <div class="card-body">
-                            <h5 class="card-title" style="
-    margin-top: 15px;
-    margin-bottom: 15px;
-">Contact Us</h5>
-                            <p class="card-text">Get in touch with us for any queries or to schedule an appointment.</p>
-                            <a href="{{ route('contact.index') }}" class="btn btn-primary">Learn More</a>
-                        </div>
+                <div class="col-lg-8">
+                    <div class="row steps">
+                        @foreach ([
+                            ['Envoyez votre demande', 'Indiquez vos coordonnées, la spécialité souhaitée et la date qui vous convient.'],
+                            ['Nous vérifions', 'Le secrétariat attribue un créneau disponible avec le bon médecin.'],
+                            ['Vous êtes confirmé', 'Vous recevez la confirmation par e-mail avec la date et l\'heure.'],
+                        ] as $i => [$title, $text])
+                            <div class="col-md-4 mb-4 mb-md-0">
+                                <div class="step reveal" style="transition-delay: {{ $i * 100 }}ms">
+                                    <span class="n">{{ $i + 1 }}</span>
+                                    <h3>{{ $title }}</h3>
+                                    <p>{{ $text }}</p>
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.5
-            };
+    </section>
 
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
+    {{-- Explore --}}
+    <section class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">Découvrir la clinique</span>
+                <h2>Tout ce dont vous avez besoin</h2>
+            </div>
+            <div class="row">
+                @foreach ([
+                    [route('services.index'), 'fa-solid fa-notes-medical', '', 'Nos services', 'Consultations générales, pédiatrie, cardiologie et bien plus encore.'],
+                    [route('doctors.index'), 'fa-solid fa-user-doctor', 'sand', 'Nos médecins', 'Une équipe expérimentée et bienveillante, prête à vous accompagner.'],
+                    [route('contact.index'), 'fa-solid fa-headset', 'ink', 'Nous contacter', 'Une question ? Écrivez-nous ou appelez le secrétariat.'],
+                ] as $i => [$href, $icon, $tone, $title, $text])
+                    <div class="col-md-4 mb-4">
+                        <a href="{{ $href }}" class="tile reveal" style="transition-delay: {{ $i * 80 }}ms">
+                            <div class="media icon-media {{ $tone }}"><i class="{{ $icon }}"></i></div>
+                            <div class="body">
+                                <h3>{{ $title }}</h3>
+                                <p>{{ $text }}</p>
+                                <span class="more">En savoir plus<i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </div>
+                @endforeach
+            </div>
 
-            const elements = document.querySelectorAll('.fade-in');
-            elements.forEach(el => {
-                observer.observe(el);
-            });
-        });
-    </script>
+            @if ($specialites->isNotEmpty())
+                <div class="text-center mt-3 reveal">
+                    <p class="text-muted mb-3" style="font-weight:700">Spécialités disponibles</p>
+                    <div class="d-flex flex-wrap justify-content-center" style="gap:.5rem">
+                        @foreach ($specialites as $sp)
+                            <span class="chip"><i class="fa-solid fa-circle-check"></i>{{ $sp->nom }}</span>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </div>
+    </section>
+
+    {{-- CTA --}}
+    <section class="pb-5 mb-4">
+        <div class="container">
+            <div class="cta-band reveal">
+                <div class="row align-items-center position-relative" style="z-index:1">
+                    <div class="col-lg-8 mb-4 mb-lg-0">
+                        <h2>Besoin d'un rendez-vous ?</h2>
+                        <p>Envoyez votre demande en ligne, nous revenons vers vous rapidement.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-right">
+                        <a href="{{ route('form') }}" class="btn btn-light btn-lg"><i class="fa-regular fa-calendar-check"></i>Prendre rendez-vous</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 @endsection

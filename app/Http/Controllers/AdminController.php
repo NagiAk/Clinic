@@ -66,7 +66,17 @@ class AdminController extends Controller
 
         $rdvStatus = [$realiserCount, $annulerCount, $encourCount];
 
-        $specialites = Specialites::all();
-        return view('admin.dashboard', compact('patientsCount', 'rdvsCount', 'medecinsCount', 'rdvStatus', 'specialites'));
+        $specialites = Specialites::withCount('medecins')->orderBy('nom')->get();
+
+        $upcoming = Rdvs::with(['patient', 'medecin.user', 'schedule'])
+            ->where('etat_de_rdv', 'encour')
+            ->whereHas('schedule', fn ($q) => $q->whereDate('date', '>=', now()->toDateString()))
+            ->get()
+            ->sortBy(fn ($rdv) => $rdv->schedule->date.' '.$rdv->schedule->time)
+            ->take(6);
+
+        $pendingRequests = \App\Models\AppointmentRequest::pending()->count();
+
+        return view('admin.dashboard', compact('patientsCount', 'rdvsCount', 'medecinsCount', 'rdvStatus', 'specialites', 'upcoming', 'pendingRequests'));
     }
 }

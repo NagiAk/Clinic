@@ -87,7 +87,10 @@ class PatientController extends Controller
     }
 
     public function home(){
-        return view('main.home');
+        return view('main.home', [
+            'doctorsCount' => \App\Models\Medecin::count(),
+            'specialites' => \App\Models\Specialites::orderBy('nom')->get(),
+        ]);
 
     }
 }

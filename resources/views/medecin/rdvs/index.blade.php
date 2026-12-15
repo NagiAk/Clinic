@@ -1,12 +1,6 @@
 @extends('Mlayout')
 
 @section('content')
-<style>
-    body{
-        background: linear-gradient(110deg, #8ebbe2 50%, #edf8ef 50%);
-
-    }
-</style>
 <div class="container mt-5">
     <h2>{{ Auth::user()->name }} Appointments</h2>
     @if (session('success'))
@@ -59,30 +53,33 @@
                             <td>{{ $rdv->patient->email }}</td>
                             <td>{{ $rdv->schedule->date }} {{ $rdv->schedule->time }}</td>
                             <td>
-                                <div class="p-1 rounded {{ $rdv->etat_de_rdv === 'realise' ? 'bg-success text-white' : ($rdv->etat_de_rdv === 'annuler' ? 'bg-danger text-white' : '') }}">
+                                <div class="p-0 rounded {{ $rdv->etat_de_rdv === 'realise' ? 'bg-success text-white' : ($rdv->etat_de_rdv === 'annuler' ? 'bg-danger text-white' : 'bg-orange text-white') }}">
                                     {{ $rdv->etat_de_rdv }}
                                 </div>
                             </td>
-                            <td>
-                                @if ($rdv->etat_de_rdv === 'encour')
-                                    <div class="d-flex flex-wrap justify-content-center">
-                                        <form action="{{ route('medecin.rdvs.updateEtat', $rdv->id) }}" method="POST" class="mr-1 mb-1">
-                                            @csrf
-                                            <input type="hidden" name="etat_de_rdv" value="annuler">
-                                            <button type="submit" class="btn btn-outline-danger btn-sm">Cancel</button>
-                                        </form>
-                                        <form action="{{ route('medecin.rdvs.updateEtat', $rdv->id) }}" method="POST" class="mr-1 mb-1">
+                            <td class="row-actions-cell">
+                            <div class="dropdown row-actions">
+                                <button type="button" class="btn-kebab" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="Actions">
+                                    <i class="fa-solid fa-ellipsis"></i>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" href="{{ route('medecin.rdvs.downloadPdf', $rdv->id) }}"><i class="fa-regular fa-file-pdf"></i>Télécharger le PDF</a>
+                                    @if ($rdv->etat_de_rdv === 'encour')
+                                        <a class="dropdown-item" href="{{ route('medecin.rdvs.edit', $rdv->id) }}"><i class="fa-regular fa-pen-to-square"></i>Modifier</a>
+                                        <form action="{{ route('medecin.rdvs.updateEtat', $rdv->id) }}" method="POST">
                                             @csrf
                                             <input type="hidden" name="etat_de_rdv" value="realise">
-                                            <button type="submit" class="btn btn-outline-success btn-sm">Realize</button>
+                                            <button type="submit" class="dropdown-item text-success"><i class="fa-solid fa-check"></i>Marquer comme réalisé</button>
                                         </form>
-                                        <form action="{{ route('medecin.rdvs.edit', $rdv->id) }}" method="get" class="mr-1 mb-1">
+                                        <div class="dropdown-divider"></div>
+                                        <form action="{{ route('medecin.rdvs.updateEtat', $rdv->id) }}" method="POST">
                                             @csrf
-                                            <button type="submit" class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <input type="hidden" name="etat_de_rdv" value="annuler">
+                                            <button type="submit" class="dropdown-item text-danger"><i class="fa-solid fa-xmark"></i>Annuler le rendez-vous</button>
                                         </form>
-                                        <a href="{{ route('medecin.rdvs.downloadPdf', $rdv->id) }}" class="btn btn-outline-info btn-sm mr-1 mb-1">Download PDF</a>
-                                    </div>
-                                @endif
+                                    @endif
+                                </div>
+                            </div>
                             </td>
                         </tr>
                     @endforeach

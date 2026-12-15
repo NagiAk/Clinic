@@ -1,35 +1,39 @@
 @extends('layout')
 
-@section('title', 'Health Information Policy')
+@section('title', 'Données de santé')
 
 @section('content')
-    <div class="container mt-5">
-        <h2>Health Information Policy</h2>
-        <p>We are committed to protecting the privacy and security of your health information. This policy outlines how we collect, use, and protect your health information:</p>
-        
-        <h4>Collection of Health Information</h4>
-        <p>We collect health information that you provide to us directly or that we receive from healthcare providers. This information is used to facilitate your medical care and improve our services.</p>
-        
-        <h4>Use of Health Information</h4>
-        <p>Your health information is used to provide you with medical services, schedule appointments, and communicate with healthcare providers. We may also use your information for research and analysis to improve our services.</p>
-        
-        <h4>Protection of Health Information</h4>
-        <p>We implement various security measures to protect your health information from unauthorized access, use, or disclosure. These measures include encryption, access controls, and secure data storage.</p>
-        
-        <h4>Sharing of Health Information</h4>
-        <p>We may share your health information with healthcare providers involved in your care. We may also share your information as required by law or with your consent.</p>
-        
-        <h4>Your Rights</h4>
-        <p>You have the right to access, correct, and request the deletion of your health information. You may also request restrictions on the use and sharing of your information.</p>
-        
-        <h4>Changes to Policy</h4>
-        <p>We may update this policy from time to time. Any changes will be posted on our website, and your continued use of our services constitutes acceptance of the updated policy.</p>
-        
-        <h4>Contact Us</h4>
-        <p>If you have any questions about our Health Information Policy, please contact us at:</p>
-        <ul>
-            <li>Email: contact@clinicproject.com</li>
-            <li>Phone: +123 456 7890</li>
-        </ul>
-    </div>
+    @include('partials.page-hero', ['eyebrow' => 'Informations légales', 'title' => 'Politique relative aux données de santé'])
+
+    <section class="section pt-4">
+        <div class="container">
+            <div class="prose">
+                <p>Nous nous engageons à protéger la confidentialité et la sécurité de vos informations de santé. Cette politique explique comment nous les collectons, les utilisons et les protégeons.</p>
+
+                <h2>Collecte</h2>
+                <p>Nous collectons les informations de santé que vous nous fournissez directement ou que nous transmettent vos professionnels de santé. Elles servent à organiser vos soins et à améliorer nos services.</p>
+
+                <h2>Utilisation</h2>
+                <p>Vos informations servent à vous prodiguer des soins, à planifier vos rendez-vous et à communiquer avec les professionnels qui vous suivent. Elles peuvent aussi être analysées pour améliorer nos services.</p>
+
+                <h2>Protection</h2>
+                <p>Nous appliquons des mesures de sécurité pour empêcher tout accès, usage ou divulgation non autorisé : chiffrement, contrôle des accès et stockage sécurisé.</p>
+
+                <h2>Partage</h2>
+                <p>Vos informations peuvent être partagées avec les professionnels de santé impliqués dans vos soins, lorsque la loi l'exige, ou avec votre consentement.</p>
+
+                <h2>Vos droits</h2>
+                <p>Vous pouvez accéder à vos informations de santé, les faire corriger ou demander leur suppression, ainsi que limiter leur utilisation et leur partage.</p>
+
+                <h2>Modifications</h2>
+                <p>Cette politique peut évoluer. Toute modification sera publiée sur ce site.</p>
+
+                <h2>Nous contacter</h2>
+                <ul>
+                    <li>E-mail : <a href="mailto:{{ config('clinic.email') }}">{{ config('clinic.email') }}</a></li>
+                    <li>Téléphone : {{ config('clinic.phone') }}</li>
+                </ul>
+            </div>
+        </div>
+    </section>
 @endsection

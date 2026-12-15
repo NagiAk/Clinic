@@ -1,18 +1,6 @@
 @extends('Mlayout')
 
 @section('content')
-<style>
-    .pr{
-        background: linear-gradient(135deg, #b3e7b6 60%, #01284b 40%);
-    }
-    .d{
-        background: linear-gradient(135deg, #01284b 50%, #b3e7b6 50%);
-    }
-    body{
-        background: linear-gradient(110deg, #8ebbe2 50%, #edf8ef 50%);
-
-    }
-</style>
 <div class="container mt-5">
     <h2>Schedule</h2>
     

@@ -3,9 +3,8 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminScheduleController;
 use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\AppointmentRequestController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\GmailController;
-use App\Http\Controllers\GmailAuthController;
 use App\Http\Controllers\InfoController;
 use App\Http\Controllers\MedecinController;
 use App\Http\Controllers\MedecinPatientController;
@@ -16,7 +15,6 @@ use App\Http\Controllers\PatientController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SpecialiteController;
 use App\Http\Controllers\RdvController;
-use App\Http\Controllers\ValidationController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\CheckUserRole;
 
@@ -27,7 +25,6 @@ use App\Http\Middleware\CheckUserRole;
 // });
 Route::get('/', [PatientController::class, 'home'])->name('home');
 
-// Route::get('/emails', [GmailController::class, 'index'])->name('emails.index')->middleware("auth");;
 // Route::get('/search-patients', [RdvController::class, 'searchPatients'])->name('search-patients');
 
 
@@ -54,14 +51,14 @@ Route::post('/form',[AppointmentController::class,"sendAppointmentRequest"])->na
 
 Route::middleware(['web', 'auth', CheckUserRole::class .':admin'])->group(function () {
 
-    Route::get('admin/emails', [GmailAuthController::class, 'index'])->name('emails.index');
-    Route::get('/auth/callback', [GmailAuthController::class, 'authenticate'])->name('auth.callback');
-    Route::post('/validation/process',[ValidationController::class,'processValidation'])->name('validation.process');
-    Route::get('admin/emails/filtered', [GmailAuthController::class, 'DateFilter'])->name('emails.filter');
+    // Appointment requests sent from the public form
+    Route::get('admin/demandes', [AppointmentRequestController::class, 'index'])->name('requests.index');
+    Route::get('admin/demandes/{appointmentRequest}', [AppointmentRequestController::class, 'show'])->name('requests.show');
+    Route::post('admin/demandes/{appointmentRequest}/accept', [AppointmentRequestController::class, 'accept'])->name('requests.accept');
+    Route::post('admin/demandes/{appointmentRequest}/decline', [AppointmentRequestController::class, 'decline'])->name('requests.decline');
+
     Route::get('admin/search-patients', [RdvController::class, 'searchPatients'])->name('search-patients');
 
-    Route::get('/auth/callback', [GmailAuthController::class, 'authenticate'])->name('auth.callback');  
-    Route::post('/validation/process',[ValidationController::class,'processValidation'])->name('validation.process');
 
     Route::resource('admin/patients', PatientController::class);
     Route::resource('admin/specialites', SpecialiteController::class);

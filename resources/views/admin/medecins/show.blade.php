@@ -1,12 +1,6 @@
 @extends('dashboard')
 
 @section('content')
-<style>
-    .p{
-        background: linear-gradient(145deg, #8cbebe9f 30%, #8a6d7950 70%);
-        padding: 20px;
-    }
-</style>
 <div class="container mt-5 p">
     <h2>Medecin Details</h2>
     <div >

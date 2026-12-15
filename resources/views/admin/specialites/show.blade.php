@@ -10,10 +10,10 @@
         <table class="table table-striped table-bordered">
             <thead class="thead-dark">
                 <tr class="text-center">
-                    <th style="color:#8d4949;">ID</th>
-                    <th style="color:#8d4949;">Name</th>
-                    <th style="color:#8d4949;">Email</th>
-                    <th style="color:#8d4949;">Actions</th>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody class="table-info">
@@ -22,30 +22,32 @@
                         <td>{{ $medecin->id }}</td>
                         <td>{{ $medecin->user->name }}</td>
                         <td>{{ $medecin->user->email }}</td>
-                        <td>
-                            <a href="{{ route('medecins.show', $medecin->id) }}" class="btn btn-outline-info"><i class="fa-solid fa-magnifying-glass"></i></a>
-                            {{-- <a href="{{ route('medecins.edit', $medecin->id) }}" class="btn btn-warning"></a> --}}
-                            <!-- Edit Button -->
-                            <button 
-                            type="button" 
-                            class="btn btn-outline-warning" 
-                            data-toggle="modal" 
-                            data-target="#editMedecinModal"
-                            data-id="{{ $medecin->id }}"
-                            data-name="{{ $medecin->user->name }}"
-                            data-email="{{ $medecin->user->email }}"
-                            data-specialite="{{ $medecin->specialite->nom }}"
-                            data-specialite_id="{{ $medecin->specialite->id }}"
-                            data-url="{{ route('medecins.update', $medecin->id) }}"
-                            >
-                            <i class="fa-solid fa-pen-to-square"></i>
-                            </button>
-
-                            <form action="{{ route('medecins.destroy', $medecin->id) }}" method="POST" style="display:inline-block;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Are you sure you want to delete this medecin?')"><i class="fa-solid fa-trash"></i></button>
-                            </form>
+                        <td class="row-actions-cell">
+                            <div class="dropdown row-actions">
+                                <button type="button" class="btn-kebab" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="Actions">
+                                    <i class="fa-solid fa-ellipsis"></i>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" href="{{ route('medecins.show', $medecin->id) }}"><i class="fa-regular fa-eye"></i>Voir le médecin</a>
+                                    <button type="button" class="dropdown-item"
+                                        data-toggle="modal"
+                                        data-target="#editMedecinModal"
+                                        data-id="{{ $medecin->id }}"
+                                        data-name="{{ $medecin->user->name }}"
+                                        data-email="{{ $medecin->user->email }}"
+                                        data-specialite="{{ $medecin->specialite->nom }}"
+                                        data-specialite_id="{{ $medecin->specialite->id }}"
+                                        data-url="{{ route('medecins.update', $medecin->id) }}">
+                                        <i class="fa-regular fa-pen-to-square"></i>Modifier
+                                    </button>
+                                    <div class="dropdown-divider"></div>
+                                    <form action="{{ route('medecins.destroy', $medecin->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="dropdown-item text-danger" onclick="return confirm('Supprimer ce médecin ?')"><i class="fa-regular fa-trash-can"></i>Supprimer</button>
+                                    </form>
+                                </div>
+                            </div>
                         </td>
                     </tr>
                 @endforeach

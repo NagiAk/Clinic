@@ -1,50 +1,53 @@
 @extends('layout')
 
+@section('title', 'À propos')
+
 @section('content')
-<style>
-    .content {
-            margin: 0 auto;
-            flex-grow: 1;
-            padding: 20px;
-            background-color: rgba(255, 255, 255, 0.349);
-            max-width: 800px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-</style>
-<div class="container content mt-5">
-    <h1>About Us</h1>
-        <p>Welcome to our clinic! We are dedicated to providing the best healthcare services to our community. Our team of experienced professionals is here to ensure you receive the highest quality care in a comfortable and welcoming environment.</p>
+    @include('partials.page-hero', [
+        'eyebrow' => 'À propos',
+        'title' => 'Une clinique au service de Fès',
+        'subtitle' => 'Offrir des soins de qualité, dans un cadre accueillant, avec une équipe qui prend le temps de vous écouter.',
+    ])
 
-        <h2>Our Mission</h2>
-        <p>Our mission is to improve the health and well-being of our patients by offering compassionate and comprehensive medical care. We strive to meet the unique needs of each individual and to foster a healthy community.</p>
+    <section class="section pt-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mb-5 mb-lg-0">
+                    <div class="prose">
+                        <p>Bienvenue à {{ config('clinic.name') }}. Nous nous engageons à offrir les meilleurs soins à notre communauté. Notre équipe de professionnels expérimentés veille à ce que vous receviez une prise en charge de grande qualité, dans un environnement confortable et accueillant.</p>
 
-        <h2>Our Team</h2>
-        <p>Our clinic is staffed by a team of dedicated professionals who are passionate about healthcare. Our doctors, nurses, and administrative staff work together to provide exceptional service and support to our patients.</p>
+                        <h2>Notre mission</h2>
+                        <p>Améliorer la santé et le bien-être de nos patients grâce à des soins complets et bienveillants. Nous répondons aux besoins propres à chaque personne et contribuons à une communauté en meilleure santé.</p>
 
-        <h3>Dr. John Doe</h3>
-        <p>Dr. John Doe is a board-certified physician with over 20 years of experience in family medicine. He is committed to providing personalized care to each of his patients.</p>
+                        <h2>Notre équipe</h2>
+                        <p>Médecins, infirmiers et personnel administratif travaillent ensemble pour vous offrir un service et un accompagnement exceptionnels. Chacun partage la même passion : votre santé.</p>
+                        <p><a href="{{ route('doctors.index') }}" class="font-weight-bold">Découvrir nos médecins <i class="fa-solid fa-arrow-right ml-1"></i></a></p>
 
-        <h3>Dr. Jane Smith</h3>
-        <p>Dr. Jane Smith is a specialist in internal medicine with a focus on preventive care. She believes in the importance of early detection and treatment of health issues.</p>
-
-        <h2>Our Services</h2>
-        <p>We offer a wide range of medical services to meet the needs of our patients, including:</p>
-        <ul>
-            <li>General check-ups and physical exams</li>
-            <li>Specialty care in various fields</li>
-            <li>Preventive health screenings</li>
-            <li>Chronic disease management</li>
-            <li>Vaccinations and immunizations</li>
-        </ul>
-        <h4>Contact Us</h4>
-        <p>If you have any questions or would like to learn more about our services, please do not hesitate to contact us.</p>
-        <ul>
-            <li>Email: contact@clinicproject.com</li>
-            <li>Phone: +212 645856898</li>
-            <li>Address: 123 Clinic </li>
-        </ul>
-
-        <p>Thank you for choosing our clinic for your healthcare needs. We look forward to serving you and helping you achieve your health goals.</p>
-</div>
+                        <h2>Nos services</h2>
+                        <ul>
+                            <li>Bilans de santé et examens de routine</li>
+                            <li>Consultations spécialisées dans plusieurs disciplines</li>
+                            <li>Dépistages préventifs</li>
+                            <li>Suivi des maladies chroniques</li>
+                            <li>Vaccinations</li>
+                        </ul>
+                        <p>Merci de votre confiance. Nous sommes heureux de vous accompagner vers vos objectifs de santé.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card side-card">
+                        <div class="card-body p-4">
+                            <h2 class="h5 mb-3">Nous contacter</h2>
+                            <ul class="info-list">
+                                <li><span class="icon-bubble"><i class="fa-solid fa-location-dot"></i></span><div><div class="k">Adresse</div><div class="v">{{ config('clinic.address') }}</div></div></li>
+                                <li><span class="icon-bubble"><i class="fa-solid fa-phone"></i></span><div><div class="k">Téléphone</div><div class="v">{{ config('clinic.phone') }}</div></div></li>
+                                <li><span class="icon-bubble"><i class="fa-regular fa-envelope"></i></span><div><div class="k">E-mail</div><div class="v">{{ config('clinic.email') }}</div></div></li>
+                            </ul>
+                            <a href="{{ route('form') }}" class="btn btn-primary btn-block mt-3">Prendre rendez-vous</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 @endsection

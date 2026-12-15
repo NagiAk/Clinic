@@ -1,7 +1,6 @@
 @extends('dashboard')
 
 @section('content')
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
 <div class="container mt-5">
     <h2>Appointments</h2>
@@ -73,13 +72,13 @@
         <table class="table table-striped table-bordered">
             <thead class="thead-dark">
                 <tr class="text-center">
-                    <th style="color:#8d4949;">ID</th>
-                    <th style="color:#8d4949;">Patient</th>
-                    <th style="color:#8d4949;">Medecin</th>
-                    <th style="color:#8d4949;">Date</th>
-                    <th style="color:#8d4949;">Time</th>
-                    <th style="color:#8d4949;">Status</th>
-                    <th style="color:#8d4949;">Actions</th>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Medecin</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
                 </tr>
             </thead>        
             <tbody class="table-info">
@@ -95,29 +94,38 @@
                                 {{ $rdv->etat_de_rdv }}
                             </div>
                         </td>
-                        <td class="d-flex justify-content-center align-items-center">
+                        <td class="row-actions-cell">
                             @if ($rdv->etat_de_rdv === 'encour')
-                                <form action="{{ route('rdvs.updateEtat', $rdv->id) }}" method="POST" class="button-form">
-                                    @csrf
-                                    <input type="hidden" name="etat_de_rdv" value="annuler">
-                                    <button type="submit" class="btn btn-outline-danger btn-sm custom-button"><i class="fa-solid fa-x"></i></button>
-                                </form>
-                                <form action="{{ route('rdvs.updateEtat', $rdv->id) }}" method="POST" class="button-form">
-                                    @csrf
-                                    <input type="hidden" name="etat_de_rdv" value="realise">
-                                    <button type="submit" class="btn btn-outline-success btn-sm custom-button"><i class="fa-solid fa-check"></i></button>
-                                </form>
-                                {{-- <a href="{{ route('rdvs.edit', $rdv->id ) }}" class="btn btn-outline-primary btn-sm custom-button">Edit</a> --}}
-                                <button class="btn btn-outline-primary btn-sm custom-button edit-btn" data-toggle="modal" data-target="#editRdvModal" 
-                                        data-id="{{ $rdv->id }}" 
-                                        data-patient="{{ $rdv->patient_id }}" 
-                                        data-specialite="{{ $rdv->medecin->specialite->id }}" 
-                                        data-medecin="{{ $rdv->medecin_id }}" 
-                                        data-schedule="{{ $rdv->schedule->date }} {{ $rdv->schedule->time }}">
-                                        <i class="fa-solid fa-pen-to-square"></i>
+                            <div class="dropdown row-actions">
+                                <button type="button" class="btn-kebab" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="Actions">
+                                    <i class="fa-solid fa-ellipsis"></i>
                                 </button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <button type="button" class="dropdown-item edit-btn" data-toggle="modal" data-target="#editRdvModal"
+                                            data-id="{{ $rdv->id }}"
+                                            data-patient="{{ $rdv->patient_id }}"
+                                            data-specialite="{{ $rdv->medecin->specialite->id }}"
+                                            data-medecin="{{ $rdv->medecin_id }}"
+                                            data-schedule="{{ $rdv->schedule->date }} {{ $rdv->schedule->time }}">
+                                        <i class="fa-regular fa-pen-to-square"></i>Modifier
+                                    </button>
+                                    <form action="{{ route('rdvs.updateEtat', $rdv->id) }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="etat_de_rdv" value="realise">
+                                        <button type="submit" class="dropdown-item text-success"><i class="fa-solid fa-check"></i>Marquer comme réalisé</button>
+                                    </form>
+                                    <div class="dropdown-divider"></div>
+                                    <form action="{{ route('rdvs.updateEtat', $rdv->id) }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="etat_de_rdv" value="annuler">
+                                        <button type="submit" class="dropdown-item text-danger"><i class="fa-solid fa-xmark"></i>Annuler le rendez-vous</button>
+                                    </form>
+                                </div>
+                            </div>
+                            @else
+                                <span class="row-actions"><span class="no-actions">—</span></span>
                             @endif
-                        </td>                  
+                        </td>
                     </tr>
                 @endforeach
             </tbody>

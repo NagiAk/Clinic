@@ -1,41 +1,6 @@
 @extends('Mlayout')
 
 @section('content')
-<style>
-    body{
-        background: linear-gradient(110deg, #8ebbe2 50%, #edf8ef 50%);
-
-    }
-    .btn {
-        margin-bottom: 10px;
-    }
-
-    @media (max-width: 768px) {
-        .form-row .col {
-            margin-bottom: 10px;
-        }
-
-        .table {
-            font-size: 14px;
-        }
-        
-        .btn {
-            padding: 5px 10px;
-            font-size: 14px;
-        }
-    }
-
-    @media (max-width: 576px) {
-        .table {
-            font-size: 12px;
-        }
-
-        .btn {
-            padding: 3px 6px;
-            font-size: 12px;
-        }
-    }
-</style>
 <div class="container mt-5">
     <h2>My Patients</h2>
     @if (session('success'))
@@ -73,19 +38,22 @@
                         <td>{{ $patient->email }}</td>
                         <td>{{ $patient->cin }}</td>
                         <td>{{ $patient->phone }}</td>
-                        <td class="d-flex justify-content-center align-items-center">
-                            <form action="{{ route('medecin.patients.show', $patient->id) }}" method="POST" style="display:inline-block;">
-                                @csrf
-                                @method('get')
-                                <button type="submit" class="btn btn-info btn-sm mr-2">View</button>
-                            </form>
-                            {{-- <a href="{{ route('medecin.patients.show', $patient->id) }}" class="btn btn-info btn-sm">View</a> --}}
-                            <a href="{{ route('medecin.patients.edit', $patient->id) }}" class="btn btn-warning btn-sm mr-2">Edit</a>
-                            <form action="{{ route('medecin.patients.destroy', $patient->id) }}" method="POST" style="display:inline-block;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this patient?')">Delete</button>
-                            </form>
+                        <td class="row-actions-cell">
+                            <div class="dropdown row-actions">
+                                <button type="button" class="btn-kebab" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="Actions">
+                                    <i class="fa-solid fa-ellipsis"></i>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" href="{{ route('medecin.patients.show', $patient->id) }}"><i class="fa-regular fa-eye"></i>Voir la fiche</a>
+                                    <a class="dropdown-item" href="{{ route('medecin.patients.edit', $patient->id) }}"><i class="fa-regular fa-pen-to-square"></i>Modifier</a>
+                                    <div class="dropdown-divider"></div>
+                                    <form action="{{ route('medecin.patients.destroy', $patient->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="dropdown-item text-danger" onclick="return confirm('Supprimer ce patient ?')"><i class="fa-regular fa-trash-can"></i>Supprimer</button>
+                                    </form>
+                                </div>
+                            </div>
                         </td>
                     </tr>
                 @empty

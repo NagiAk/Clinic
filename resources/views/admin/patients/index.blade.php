@@ -31,7 +31,7 @@
                         >
                         <div class="card" >
                             <div class="card-body">
-                                <h5 class="card-title mb" style="color:#8d4949; ">
+                                <h5 class="card-title mb">
                                     <span class="left">{{ $patient->nom }} {{ $patient->prenom }}</span>
                                 </h5>
                                 <p class="card-text mb">

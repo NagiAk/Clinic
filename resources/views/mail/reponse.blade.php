@@ -1,55 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rendez-vous Confirmation</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            padding: 20px;
-        }
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #333;
-            margin-bottom: 20px;
-        }
-        p {
-            color: #666;
-            margin-bottom: 10px;
-        }
-        .button {
-            display: inline-block;
-            background-color: #007bff;
-            color: #fff;
-            text-decoration: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-        .button:hover {
-            background-color: #0056b3;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Rendez-vous Confirmation</h1>
-        <p>Bonjour {{$fullname}},</p>
-        <p>Nous sommes heureux de vous informer que vous avez un rendez-vous demain. Veuillez trouver les détails ci-dessous :</p>
-        <ul>
-            <li><strong>Date du rendez-vous:</strong> {{ $date }}</li>
-        </ul>
-        <p>Merci de votre confiance et à bientôt !</p>
-        <p>L'équipe de CHU</p>
-    </div>
-</body>
-</html>
+<x-mail-frame title="Votre rendez-vous est confirmé">
+    <p style="margin:0 0 16px;">Bonjour {{ $fullname }},</p>
+    <p style="margin:0 0 16px;">Nous avons le plaisir de vous confirmer votre rendez-vous :</p>
+    <table role="presentation" cellspacing="0" cellpadding="6" style="font-size:14px;margin-bottom:20px;background:#eaf5f7;border-radius:10px;width:100%;">
+        <tr><td style="color:#6b8089;padding-left:14px;">Date</td><td style="color:#0f2a33;font-weight:bold;">{{ $date }}</td></tr>
+        <tr><td style="color:#6b8089;padding-left:14px;">Heure</td><td style="color:#0f2a33;font-weight:bold;">{{ $time }}</td></tr>
+        <tr><td style="color:#6b8089;padding-left:14px;">Médecin</td><td>Dr {{ $doctor }} — {{ $specialite }}</td></tr>
+    </table>
+    <p style="margin:0 0 8px;">Merci de vous présenter 15 minutes avant l'heure prévue, muni(e) de votre CIN.</p>
+    <p style="margin:0;">Pour annuler ou déplacer ce rendez-vous, appelez-nous au {{ config('clinic.phone') }}.</p>
+</x-mail-frame>

@@ -1,32 +1,36 @@
 @extends('layout')
 
-@section('title', 'Terms & Conditions')
+@section('title', "Conditions d'utilisation")
 
 @section('content')
-    <div class="container mt-5">
-        <h2>Terms & Conditions</h2>
-        <p>Welcome to our Clinic Management System. By accessing and using our services, you agree to comply with and be bound by the following terms and conditions:</p>
-        
-        <h4>Use of Services</h4>
-        <p>Our services are intended to facilitate the scheduling and management of medical appointments. You agree to use our services for lawful purposes only.</p>
-        
-        <h4>Privacy Policy</h4>
-        <p>We are committed to protecting your privacy. Please review our Privacy Policy for details on how we collect, use, and protect your personal information.</p>
-        
-        <h4>Account Security</h4>
-        <p>You are responsible for maintaining the confidentiality of your account information and for all activities that occur under your account. You agree to notify us immediately of any unauthorized use of your account.</p>
-        
-        <h4>Limitation of Liability</h4>
-        <p>Our clinic management system is provided on an "as is" basis. We do not warrant that the service will be uninterrupted or error-free. We shall not be liable for any damages arising from the use of our services.</p>
-        
-        <h4>Changes to Terms</h4>
-        <p>We reserve the right to modify these terms and conditions at any time. Your continued use of our services following any changes constitutes your acceptance of the new terms.</p>
-        
-        <h4>Contact Us</h4>
-        <p>If you have any questions about these terms and conditions, please contact us at:</p>
-        <ul>
-            <li>Email: contact@clinicproject.com</li>
-            <li>Phone: +123 456 7890</li>
-        </ul>
-    </div>
+    @include('partials.page-hero', ['eyebrow' => 'Informations légales', 'title' => "Conditions d'utilisation"])
+
+    <section class="section pt-4">
+        <div class="container">
+            <div class="prose">
+                <p>En accédant à nos services et en les utilisant, vous acceptez de respecter les conditions suivantes.</p>
+
+                <h2>Utilisation des services</h2>
+                <p>Nos services facilitent la prise et la gestion des rendez-vous médicaux. Vous vous engagez à les utiliser uniquement à des fins légales.</p>
+
+                <h2>Confidentialité</h2>
+                <p>Nous nous engageons à protéger votre vie privée. Consultez notre <a href="{{ route('health.index') }}">politique relative aux données de santé</a> pour savoir comment nous collectons, utilisons et protégeons vos informations.</p>
+
+                <h2>Sécurité des comptes</h2>
+                <p>Vous êtes responsable de la confidentialité de vos identifiants et de toute activité réalisée avec votre compte. Signalez-nous immédiatement toute utilisation non autorisée.</p>
+
+                <h2>Limitation de responsabilité</h2>
+                <p>Le service est fourni « en l'état ». Nous ne garantissons pas qu'il soit ininterrompu ou exempt d'erreurs et ne saurions être tenus responsables des dommages liés à son utilisation.</p>
+
+                <h2>Modifications</h2>
+                <p>Nous pouvons modifier ces conditions à tout moment. Continuer à utiliser nos services après une modification vaut acceptation des nouvelles conditions.</p>
+
+                <h2>Nous contacter</h2>
+                <ul>
+                    <li>E-mail : <a href="mailto:{{ config('clinic.email') }}">{{ config('clinic.email') }}</a></li>
+                    <li>Téléphone : {{ config('clinic.phone') }}</li>
+                </ul>
+            </div>
+        </div>
+    </section>
 @endsection

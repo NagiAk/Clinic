@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\AppointmentRequest;
+use App\Models\AppointmentRequest as AppointmentRequestModel;
 use App\Models\Specialites;
 use Illuminate\Validation\Rule;
 
@@ -22,9 +23,9 @@ class AppointmentController extends Controller
         $phonePattern = '/^\d{10}$/';
 
         $validatedData = $request->validate([
-            'name' => 'required|string',
+            'name' => 'required|string|max:120',
             'cin' => ['required', 'string', 'regex:' . $cinPattern],
-            'email' => 'required|email',
+            'email' => 'required|email|max:190',
             'phone' => ['required', 'string', 'regex:' . $phonePattern],
             'specialite' => 'required|exists:specialites,id',
             'availability' => 'required|date|after:today',
@@ -34,10 +35,21 @@ class AppointmentController extends Controller
             'availability.after' => "La date de rendez-vous doit être postérieure à la date d'aujourd'hui.",
         ]);
         
-        $specialite = Specialites::findOrFail($validatedData['specialite']);
-        $validatedData['specialite'] = $specialite->nom;
+        $appointmentRequest = AppointmentRequestModel::create([
+            'name' => $validatedData['name'],
+            'cin' => strtoupper($validatedData['cin']),
+            'email' => $validatedData['email'],
+            'phone' => $validatedData['phone'],
+            'specialite_id' => $validatedData['specialite'],
+            'preferred_date' => $validatedData['availability'],
+        ]);
 
-        Mail::to(config('clinic.appointments_email'))->send(new AppointmentRequest($validatedData));
+        // Alert the clinic; the request itself is already safe in the database.
+        try {
+            Mail::to(config('clinic.appointments_email'))->send(new AppointmentRequest($appointmentRequest));
+        } catch (\Throwable $e) {
+            report($e);
+        }
 
         return redirect()->back()->with('success', 'Votre demande de rendez-vous a été envoyée avec succès!');
     }

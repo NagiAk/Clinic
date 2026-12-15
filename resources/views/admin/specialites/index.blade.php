@@ -11,7 +11,7 @@
                 <a href="{{ route('specialites.show', $specialite->id) }}" class="card-link">
                     <div class="card border-custom">
                         <div class="card-body">
-                            <h5 class="card-title" style="color:#8d4949;">{{ $specialite->nom }}</h5>
+                            <h5 class="card-title">{{ $specialite->nom }}</h5>
                         </div>
                     </div>
                 </a>

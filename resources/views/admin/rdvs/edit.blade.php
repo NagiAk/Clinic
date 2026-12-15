@@ -2,15 +2,10 @@
 
 @section('content')
 <style>
-    .form-control {
-        background-color: rgb(238, 180, 180);
-        color: rgb(84, 83, 172);
-    }
     .hidden {
         display: none;
     }
-</style>
-<div class="container mt-5">
+</style><div class="container mt-5">
     <h2>Edit Appointment</h2>
     @if (session('error'))
         <div class="alert alert-danger">

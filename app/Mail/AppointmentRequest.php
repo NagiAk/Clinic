@@ -2,46 +2,32 @@
 
 namespace App\Mail;
 
+use App\Models\AppointmentRequest as AppointmentRequestModel;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
+/** Alert sent to the clinic when a patient submits the appointment form. */
 class AppointmentRequest extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $name;
-    public $specialite;
-    public $availability;
-    public $cin;
-    public $email;
-    public $phone;
-
-    /**
-     * Create a new message instance.
-     *
-     * @param array $data The data to be included in the email
-     * @return void
-     */
-    public function __construct(array $data)
+    public function __construct(public AppointmentRequestModel $request)
     {
-        $this->name = $data['name'];
-        $this->specialite = $data['specialite'];
-        $this->availability = $data['availability'];
-        $this->cin = $data['cin'];
-        $this->email = $data['email'];
-        $this->phone = $data['phone'];
     }
 
-    /**
-     * Build the message.
-     *
-     * @return $this
-     */
-    public function build()
+    public function envelope(): Envelope
     {
-        return $this->subject('Demande de Rendez-vous')
-                    ->view('mail.appointment_request');
+        return new Envelope(
+            subject: 'Nouvelle demande de rendez-vous — '.$this->request->name,
+            replyTo: [$this->request->email],
+        );
+    }
+
+    public function content(): Content
+    {
+        return new Content(view: 'mail.appointment_request');
     }
 }

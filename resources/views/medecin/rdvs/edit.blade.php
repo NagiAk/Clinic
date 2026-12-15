@@ -1,12 +1,6 @@
 @extends('Mlayout')
 
 @section('content')
-<style>
-    body{
-        background: linear-gradient(110deg, #8ebbe2 50%, #edf8ef 50%);
-
-    }
-</style>
 <div class="container mt-5">
     <h2>Edit Appointment</h2>
     @if (session('error'))

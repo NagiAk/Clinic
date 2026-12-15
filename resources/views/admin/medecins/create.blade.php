@@ -1,11 +1,6 @@
 @extends('dashboard')
 
 @section('content')
-    <style>
-        .md{
-            background: linear-gradient(110deg, #829fac85 50%, #8ebbe286 50%);
-        }
-    </style>
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-8">  
