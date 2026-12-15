@@ -172,7 +172,10 @@ class RdvController extends Controller
     public function updateEtat(Request $request, $id)
 {
     $rdv = Rdvs::findOrFail($id);
-    $rdv->etat_de_rdv = $request->input('etat_de_rdv');
+    $validated = $request->validate([
+        'etat_de_rdv' => ['required', \Illuminate\Validation\Rule::in(Rdvs::ETATS)],
+    ]);
+    $rdv->etat_de_rdv = $validated['etat_de_rdv'];
     $rdv->save();
 
     return redirect()->route('rdvs.index')->with('success', 'Appointment status updated successfully.');

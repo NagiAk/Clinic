@@ -43,7 +43,7 @@ Route::post('toLogin',[AuthController::class,"toLogin"])->name("toLogin");
 Route::delete('/logout',[AuthController::class,"logout"])->name("logout");
 
 Route::get('/form',[AppointmentController::class,"form"])->name("form");
-Route::post('/form',[AppointmentController::class,"sendAppointmentRequest"])->name("sendForm");
+Route::post('/form',[AppointmentController::class,"sendAppointmentRequest"])->name("sendForm")->middleware('throttle:appointment-form');
 
 
 // Route::get('/profile', [ProfileController::class,'show'])->name('profile.show')->middleware('auth');

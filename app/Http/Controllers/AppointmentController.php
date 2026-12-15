@@ -37,7 +37,7 @@ class AppointmentController extends Controller
         $specialite = Specialites::findOrFail($validatedData['specialite']);
         $validatedData['specialite'] = $specialite->nom;
 
-        Mail::to('stagechu1@gmail.com')->send(new AppointmentRequest($validatedData));
+        Mail::to(config('clinic.appointments_email'))->send(new AppointmentRequest($validatedData));
 
         return redirect()->back()->with('success', 'Votre demande de rendez-vous a été envoyée avec succès!');
     }

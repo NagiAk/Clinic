@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class Rdvs extends Model
 {
     use HasFactory;
+
+    public const ETATS = ['encour', 'annuler', 'realise'];
+
     protected $fillable = ['patient_id', 'medecin_id', 'schedule_id', 'etat_de_rdv'];
 
     public function patient()
